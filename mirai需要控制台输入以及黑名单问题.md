@@ -15,6 +15,7 @@
 
 '''
 /bl add QQ号
+
 /bl remove QQ号
 '''
 
@@ -24,7 +25,8 @@ Manyana则提供了另一套指令
 
 '''
 /sbg add 群号
-/sbg remove 群号
-'''
 
-以彻底拒绝bot被拉进一些群聊* 
+/sbg remove 群号
+''
+
+以彻底避免bot被拉进一些群聊
