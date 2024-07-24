@@ -5,28 +5,28 @@
 
 一般来说，建议最先输入
 
-'''
+```
 /perm permit u{你的QQ} *:*
 示例
 /perm permit u1840094972 *:*
-'''
+```
 
 它的意思是给你自己的qq以mirai的控制台权限，此后，你可以在私聊或群聊内对bot使用
 
-'''
+```
 /bl add QQ号
 
 /bl remove QQ号
-'''
+```
 
 来屏蔽指定用户。
 
 Manyana则提供了另一套指令
 
-'''
+```
 /sbg add 群号
 
 /sbg remove 群号
-''
+```
 
 以彻底避免bot被拉进一些群聊
