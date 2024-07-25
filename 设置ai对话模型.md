@@ -17,12 +17,13 @@
 | random | 免费，免费模型均收集自网络，不保证稳定性。配置random&PriorityModel以调整优先级                                                                                                                 | 【无需配置】                    | 免费，稳定，无需代理，全局代理模式下无法使用，学着用规则代理/pac吧哥                               |
 | gpt3.5                        | 官方gpt3.5，需要填写代理proxy项                                                                                                                | openai-keys<br>proxy      | 不建议使用，官方贵，并且需要配置代理                               |
 | Cozi                          | GPT4，基于[coze-discord](https://github.com/deanxv/coze-discord-proxy)，教程请查看[Here](https://github.com/avilliai/Manyana/issues/4)，最好配置代理 | cozi<br>proxy(建议)         | 不推荐。需要discord小号，每个账号每天都有次数限制(gpt4 100次/天)，可配置多个小号 |
+
 ## 文心模型配置方式
-[参照](https://cloud.baidu.com/doc/WENXINWORKSHOP/s/Slkkydake#%E8%AF%A6%E6%83%85) 创建应用，并保存apikey和apiSecret，填入api.yaml中wenxinAI部分
-(如果你没有实名认证，需要先实名一下)
-[开通对应模型](https://console.bce.baidu.com/qianfan/ais/console/onlineService)，这里建议开通ERNIE-Speed-128K，不用担心，这是免费的。
-然后把Manyana/settings.yaml中chatGLM.model修改为wenxinAI并保存，重启bot即可。
+[参照](https://cloud.baidu.com/doc/WENXINWORKSHOP/s/Slkkydake#%E8%AF%A6%E6%83%85) 创建应用，并保存apikey和apiSecret，填入api.yaml中wenxinAI部分<br>
+(如果你没有实名认证，需要先实名一下)<br>
+[开通对应模型](https://console.bce.baidu.com/qianfan/ais/console/onlineService)，这里建议开通ERNIE-Speed-128K，不用担心，这是免费的。<br>
+然后把Manyana/settings.yaml中chatGLM.model修改为wenxinAI并保存，重启bot即可。<br>
 ## 讯飞星火配置方式
-[参照](https://console.xfyun.cn/services/cbm) 找到spark lite，并保存apikey和apiSecret，填入api.yaml中sparkAI部分
-(如果你没有实名认证，需要先实名一下)
-然后把Manyana/settings.yaml中chatGLM.model修改为sparkAI并保存，重启bot即可。
+[参照](https://console.xfyun.cn/services/cbm) 找到spark lite，并保存apikey和apiSecret，填入api.yaml中sparkAI部分<br>
+(如果你没有实名认证，需要先实名一下)<br>
+然后把Manyana/settings.yaml中chatGLM.model修改为sparkAI并保存，重启bot即可。<br>
