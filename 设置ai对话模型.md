@@ -16,7 +16,7 @@
 | Gemini                        | 谷歌Gemini，在这里[申请apikey](https://ai.google.dev/tutorials/setup?hl=zh-cn)，需配置proxy或[GeminiRevProxy](https://github.com/avilliai/Manyana/issues/17)                                                      | gemini<br>proxy或[GeminiRevProxy](https://github.com/avilliai/Manyana/issues/17)              | 免费，稳定,推荐                                     |
 | random | 免费，免费模型均收集自网络，不保证稳定性。配置random&PriorityModel以调整优先级                                                                                                                 | 【无需配置】                    | 免费，无需代理，全局代理模式下无法使用，学着用规则代理/pac吧哥                               |
 | gpt3.5                        | 官方gpt3.5，你也可以使用自己的中转。                                                                                                                | openaiSettings下属的openai-keys和openai-transit      | 你知道自己在干啥就行。不用中转的话，需要配置proxy                              |
-| Cozi                          | (注意，coze方案当前已被弃用)GPT4，基于[coze-discord](https://github.com/deanxv/coze-discord-proxy)，教程请查看[Here](https://github.com/avilliai/Manyana/issues/4)，最好配置代理 | cozi<br>proxy(建议)         | 不推荐。需要discord小号，每个账号每天都有次数限制(gpt4 100次/天)，可配置多个小号 |
+| Cozi                          | (注意，coze方案当前已被弃用)GPT4，基于[coze-discord](https://github.com/deanxv/coze-discord-proxy)，教程请查看[Here](https://github.com/avilliai/Manyana/issues/4)，最好配置代理 | cozi<br>proxy(建议)         | 不推荐。很麻烦，并且相关支持将在未来的版本中移除。<br>需要discord小号，每个账号每天都有次数限制(gpt4 100次/天)，可配置多个小号 |
 
 ## 文心模型配置方式
 [参照](https://cloud.baidu.com/doc/WENXINWORKSHOP/s/Slkkydake#%E8%AF%A6%E6%83%85) 创建应用，并保存apikey和apiSecret，填入api.yaml中wenxinAI部分<br>
