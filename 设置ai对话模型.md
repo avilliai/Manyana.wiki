@@ -23,8 +23,8 @@
 [参照](https://cloud.baidu.com/doc/WENXINWORKSHOP/s/Slkkydake#%E8%AF%A6%E6%83%85) 创建应用，并保存apikey和apiSecret，填入api.yaml中wenxinAI部分<br>
 (如果你没有实名认证，需要先实名一下)<br>
 [开通对应模型](https://console.bce.baidu.com/qianfan/ais/console/onlineService)，这里建议开通ERNIE-Speed-128K，不用担心，这是免费的。<br>
-然后把Manyana/settings.yaml中chatGLM.model修改为wenxinAI并保存，重启bot即可。<br>
+然后把Manyana/settings.yaml中chatGLM.model修改为文心一言并保存，重启bot即可。<br>
 ## 讯飞星火配置方式
 [参照](https://console.xfyun.cn/services/cbm) 找到spark lite，并保存apikey和apiSecret，填入api.yaml中sparkAI部分<br>
 (如果你没有实名认证，需要先实名一下)<br>
-然后把Manyana/settings.yaml中chatGLM.model修改为sparkAI并保存，重启bot即可。<br>
+然后把Manyana/settings.yaml中chatGLM.model修改为讯飞星火并保存，重启bot即可。<br>
