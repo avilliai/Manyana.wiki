@@ -1,3 +1,4 @@
+
 # 需要反复强调的部分
 在填写配置项时，windows整合包用户打开launcher，在设置页面就能看到，不要自己去直接修改文件，在你不清楚格式要求的情况下，贸然修改本地文件容易出现格式错误，最终将导致bot无法运行。
 
@@ -82,9 +83,10 @@ gemini:
 在获取到Gemini api后，由于gemini不支持cn用户使用，我们需要配置代理，依然是api.yaml，配置proxy或GeminiRevProxy，这两个代理任一配置完成即可使用
 ```
 proxy: 你自己的http代理地址                     #如果你不知道这是什么，就别填，去配置GeminiRevProxy
-GeminiRevProxy: https://fbsvilli.netlify.app   #这个反代地址你可以直接拿去用
+GeminiRevProxy: https://fbsvilli.netlify.app   #这个反代地址你可以直接拿去用。
 ```
 如果你使用`GeminiRevProxy: https://fbsvilli.netlify.app`并且完成了上方其他配置，那么下面的不用看了，重启bot，你已经可以使用Gemini了。
+`一个需要注意的点是，在GeminiRevProxy不为""的时候，你的proxy对Gemini是无效的`
 
 <details><summary>3、设置反向代理(可选)</summary>
 
