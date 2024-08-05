@@ -1,4 +1,5 @@
 
+开始之前，或许你需要读一读这个：[[YAML文件填写规范]]
 # 需要反复强调的部分
 在填写配置项时，windows整合包用户打开launcher，在设置页面就能看到，不要自己去直接修改文件，在你不清楚格式要求的情况下，贸然修改本地文件容易出现格式错误，最终将导致bot无法运行。
 
@@ -28,14 +29,14 @@
 [开通对应模型](https://console.bce.baidu.com/qianfan/ais/console/onlineService)，这里建议开通ERNIE-Speed-128K，不用担心，这是免费的。<br>
 **然后把Manyana/settings.yaml中chatGLM.model修改为 文心一言 并保存，重启bot即可**。<br>
 此时你的api.yaml相关部分应该是这样：
-```python
+```yaml
 wenxinAI:                
   apiKey: 你的key
   secretKey: 你的secretkey  
   wenxin-model: ernie-speed-128k       #一般不用动
 ```
 settings.yaml相关部分应该是这样:
-```python
+```yaml
 chatGLM:                   #对话模型通用设置  
   aiReplyCore: False  #ai回复核心，开不开都行
   model: 文心一言
@@ -45,14 +46,14 @@ chatGLM:                   #对话模型通用设置
 (如果你没有实名认证，需要先实名一下)<br>
 然后**把Manyana/settings.yaml中chatGLM.model修改为 讯飞星火 并保存，重启bot即可**。<br>
 此时你的api.yaml相关部分应该是这样：
-```python
+```yaml
 sparkAI:                         #讯飞星火  
   apiKey: 你的apikey #在https://console.xfyun.cn/services/cbm申请，并复制对应key和secret，注意，免费的是lite版  
   apiSecret: 你的apisecret  
   spark-model: general           #讯飞星火的模型设置，general是免费无限制的，一般不建议修改
 ```
 settings.yaml相关部分应该是这样:
-```python
+```yaml
 chatGLM:                   #对话模型通用设置  
   aiReplyCore: False  #ai回复核心，开不开都行
   model: 讯飞星火
@@ -62,26 +63,26 @@ chatGLM:                   #对话模型通用设置
 本文档用于无域名搭建Gemini反代。
 ### 1、修改默认模型
 settings.yaml相关部分应该是这样:
-```python
+```yaml
 chatGLM:                   #对话模型通用设置  
   aiReplyCore: False  #ai回复核心，开不开都行
   model: Gemini       #这样ai回复才会使用Gemini进行回复
 ```
 ### 2、获取Gemini apikey
-
-[获取Gemini apikey](https://ai.google.dev/tutorials/setup?hl=zh-cn) (获取过程需要开启代理)
-```
+接下来我们操作的是api.yaml<br>
+[先获取Gemini apikey](https://ai.google.dev/tutorials/setup?hl=zh-cn) (获取过程需要开启代理)并填入api.yaml
+```yaml
 gemini:                         
   - AIxxxxxxx                 #填写你申请到的apikey
 ```
 如果你申请了多个apikey
-```
+```yaml
 gemini:                         
   - AIxxxxxxx1                 #填写你申请到的apikey
   - AIxxxxxxx2                 #填写你申请到的apikey
 ```
 在获取到Gemini api后，由于gemini不支持cn用户使用，我们需要配置代理，依然是api.yaml，配置proxy或GeminiRevProxy，这两个代理任一配置完成即可使用
-```
+```yaml
 proxy: 你自己的http代理地址                     #如果你不知道这是什么，就别填，去配置GeminiRevProxy
 GeminiRevProxy: https://fbsvilli.netlify.app   #这个反代地址你可以直接拿去用。
 ```
@@ -94,7 +95,7 @@ GeminiRevProxy: https://fbsvilli.netlify.app   #这个反代地址你可以直�
 你可以直接使用
 https://fbsvilli.netlify.app
 
-```
+```yaml
 GeminiRevProxy: "https://fbsvilli.netlify.app"               #基于cloudflare反向代理，整好了能裸连Gemini，自己折腾去，完事填你自己的域名
 ```
 好的，恭喜你，在填写完gemini的apikey，以及GeminiRevProxy之后，你已经可以在无代理环境下使用Gemini了。
@@ -147,13 +148,13 @@ QQ最近推出了智能体，并开放了api且给了1e的额度，估计够用�
 ![image](https://github.com/user-attachments/assets/1039bab3-5e45-4e0e-b32d-eb1746c9faf9)
 ### 4.填写配置文件
 复制智能体id和token，填入Manyana/config/api.yaml
-```
+```yaml
 腾讯元器: #接入QQ智能体
   智能体ID: ""
   token: ""
 ```
 在Manyana/config/settings.yaml中，将chatGLM.model修改为 腾讯元器
-```
+```yaml
 chatGLM:          
   model: 腾讯元器           
 ```
@@ -166,7 +167,7 @@ chatGLM:
 看不懂也没关系，这说明它支持openai的sdk，我们只需要填写api.yaml即可调用它<br>
 接下来，在kimi官网申请apikey。
 此时你的api.yaml相关部分应该是这样：
-```python
+```yaml
 openaiSettings:                  
   openai-keys:                   
   - 你申请的apikey                                #从kimi官网申请的api
@@ -174,7 +175,7 @@ openaiSettings:
   openai-transit: 'https://api.moonshot.cn/v1'    #中转站，即连接到kimi api，而非openai
 ```
 settings.yaml相关部分应该是这样:
-```python
+```yaml
 chatGLM:                   #对话模型通用设置  
   aiReplyCore: False  #ai回复核心，开不开都行
   model: gpt3.5            #因为本质上用的还是openai sdk，所以模型这里仍然需要填gpt3.5，但因为上面中转站的设置，已经是kimi了。如果需要更改人设，也是更改下方的gpt3.5，不要自己创建新的。
