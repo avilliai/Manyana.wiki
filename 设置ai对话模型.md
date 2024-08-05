@@ -133,6 +133,31 @@ https://xxxx.netlify.app
 
 </details>
 
+# 腾讯元器配置方式
+QQ最近推出了智能体，并开放了api且给了1e的额度，估计够用好久了，下面是Manyana对接QQ智能体的教程。
+### 1.打开腾讯元器官网
+[官网](https://yuanqi.tencent.com/my-creation/agent)
+点击左上角 创建智能体
+### 2.填写设定，然后发布
+![image](https://github.com/user-attachments/assets/3dcfe65d-cade-411b-b0a4-954835a9cb95)
+等待审核通过(半个小时左右，不一定)。
+### 3.获取智能体Id和token
+审核通过后，回到主界面，点击，调用api
+![image](https://github.com/user-attachments/assets/61f15d17-e935-447f-98d7-6e144579c34b)
+![image](https://github.com/user-attachments/assets/1039bab3-5e45-4e0e-b32d-eb1746c9faf9)
+### 4.填写配置文件
+复制智能体id和token，填入Manyana/config/api.yaml
+```
+腾讯元器: #接入QQ智能体
+  智能体ID: ""
+  token: ""
+```
+在Manyana/config/settings.yaml中，将chatGLM.model修改为 腾讯元器
+```
+chatGLM:          
+  model: 腾讯元器           
+```
+重启bot即可
 # 对接gpt中转(自定义模型)
 大多数模型都是支持使用openai的sdk的，我们可以轻松对接像kimi这些支持openaiSDK的模型。
 我们以kimi为例<br>
