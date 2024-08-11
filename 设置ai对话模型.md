@@ -1,5 +1,4 @@
-
-开始之前，或许你需要读一读这个：[YAML文件填写规范](https://eridanus.netlify.app/2024/08/05/YAML%E6%96%87%E4%BB%B6%E5%A1%AB%E5%86%99%E8%A7%84%E8%8C%83/)
+开始之前，或许你需要读一读这个：[yaml文件填写规范](https://eridanus.netlify.app/2024/08/05/YAML%E6%96%87%E4%BB%B6%E5%A1%AB%E5%86%99%E8%A7%84%E8%8C%83/)
 # 需要反复强调的部分
 在填写配置项时，windows整合包用户打开launcher，在设置页面就能看到，不要自己去直接修改文件，在你不清楚格式要求的情况下，贸然修改本地文件容易出现格式错误，最终将导致bot无法运行。
 
@@ -12,16 +11,16 @@
 # 下面是配置文件设置模型的相关内容
 最下方有比较详细的配置方式
 
-| 模型(settings.yaml中的model设置)    | 介绍                                                                                                                                   | 配置项(api.yaml对应)             | 评价                                               |
-|-------------------------------|--------------------------------------------------------------------------------------------------------------------------------------|---------------------------|--------------------------------------------------|
-| characterglm                  | 智谱的超拟人大模型，在这里[申请](https://open.bigmodel.cn/)                                                                                         | chatGLM                  | 付费api，群少/自用可选择                             |
-| 讯飞星火                  | 讯飞星火的模型，免费[申请](https://console.xfyun.cn/services/cbm) ，教程详见下方【讯飞星火配置方式】                                                                                        | sparkAI下属的appkey和appsecret                 | lite版免费，响应快，无代理首选                            |
-| 文心一言                  | 文心的模型，免费，配置详见下方【文心模型配置方式】                                                                                         | wenxinAI下属的appkey和appsecret                 | 免费，响应快，无代理可选                            |
-| Gemini                        | 谷歌Gemini，在这里[申请apikey](https://ai.google.dev/tutorials/setup?hl=zh-cn)，需配置proxy或[GeminiRevProxy](https://github.com/avilliai/Manyana/issues/17)                                                      | gemini<br>proxy或[GeminiRevProxy](https://github.com/avilliai/Manyana/issues/17)              | 免费，稳定,推荐                                     |
-| 腾讯元器                 | QQ智能体同款模型，[教程](https://github.com/avilliai/Manyana/issues/31)                                                                                        | 腾讯元器下属的 智能体id 和 token                 | 送1e的限额，应该够用好久了                            |
-| random | 免费，免费模型均收集自网络，不保证稳定性。配置random&PriorityModel以调整优先级                                                                                                                 | 【无需配置】                    | 免费，无需代理，全局代理模式下无法使用，学着用规则代理/pac吧哥                               |
-| gpt3.5                        | 官方gpt3.5，你也可以使用自己的中转。                                                                                                                | openaiSettings下属的openai-keys和openai-transit      | 你知道自己在干啥就行。不用中转的话，需要配置proxy                              |
-| Cozi                          | (注意，coze方案当前已被弃用)GPT4，基于[coze-discord](https://github.com/deanxv/coze-discord-proxy)，教程请查看[Here](https://github.com/avilliai/Manyana/issues/4)，最好配置代理 | cozi<br>proxy(建议)         | 不推荐。很麻烦，并且相关支持将在未来的版本中移除。<br>需要discord小号，每个账号每天都有次数限制(gpt4 100次/天)，可配置多个小号 |
+| 模型(settings.yaml中的model设置) | 介绍                                                                                                                                                    | 配置项(api.yaml对应)                                                                 | 评价                                                                         |
+| -------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------- | -------------------------------------------------------------------------- |
+| characterglm               | 智谱的超拟人大模型，在这里[申请](https://open.bigmodel.cn/)                                                                                                          | chatGLM                                                                         | 付费api，群少/自用可选择                                                             |
+| 讯飞星火                       | 讯飞星火的模型，免费[申请](https://console.xfyun.cn/services/cbm) ，教程详见下方【讯飞星火配置方式】                                                                               | sparkAI下属的appkey和appsecret                                                      | lite版免费，响应快，无代理首选                                                          |
+| 文心一言                       | 文心的模型，免费，配置详见下方【文心模型配置方式】                                                                                                                             | wenxinAI下属的appkey和appsecret                                                     | 免费，响应快，无代理可选                                                               |
+| Gemini                     | 谷歌Gemini，在这里[申请apikey](https://ai.google.dev/tutorials/setup?hl=zh-cn)，需配置proxy或[GeminiRevProxy](https://github.com/avilliai/Manyana/issues/17)       | gemini<br>proxy或[GeminiRevProxy](https://github.com/avilliai/Manyana/issues/17) | 免费，稳定,推荐                                                                   |
+| 腾讯元器                       | QQ智能体同款模型，[教程](https://github.com/avilliai/Manyana/issues/31)                                                                                         | 腾讯元器下属的 智能体id 和 token                                                           | 送1e的限额，应该够用好久了                                                             |
+| random                     | 免费，免费模型均收集自网络，不保证稳定性。配置random&PriorityModel以调整优先级                                                                                                     | 【无需配置】                                                                          | 免费，无需代理，全局代理模式下无法使用，学着用规则代理/pac吧哥                                          |
+| gpt3.5                     | 官方gpt3.5，你也可以使用自己的中转，如对接kimi、豆包等大模型。                                                                                                                  | openaiSettings下属的openai-keys和openai-transit                                     | 你知道自己在干啥就行。用openai官方api需要配置proxy                                           |
+| Cozi                       | (注意，coze方案当前已被弃用)GPT4，基于[coze-discord](https://github.com/deanxv/coze-discord-proxy)，教程请查看[Here](https://github.com/avilliai/Manyana/issues/4)，最好配置代理 | cozi<br>proxy(建议)                                                               | 不推荐。很麻烦，并且相关支持将在未来的版本中移除。<br>需要discord小号，每个账号每天都有次数限制(gpt4 100次/天)，可配置多个小号 |
 
 # 文心一言配置方式
 [参照](https://cloud.baidu.com/doc/WENXINWORKSHOP/s/Slkkydake#%E8%AF%A6%E6%83%85) 创建应用，并保存apikey和apiSecret，填入api.yaml中wenxinAI部分<br>
@@ -161,6 +160,7 @@ chatGLM:
 重启bot即可
 # 对接gpt中转(自定义模型)
 大多数模型都是支持使用openai的sdk的，我们可以轻松对接像kimi这些支持openaiSDK的模型。
+## 对接kimi
 我们以kimi为例<br>
 通过[阅读kimi官方文档]([基本信息 - Moonshot AI 开放平台](https://platform.moonshot.cn/docs/api/chat#%E5%8D%95%E8%BD%AE%E5%AF%B9%E8%AF%9D)),我们得到以下关键信息
 ![image.png](https://raw.githubusercontent.com/avilliai/imgBed/master/images/20240805174903.png)
@@ -180,5 +180,42 @@ chatGLM:                   #对话模型通用设置
   aiReplyCore: False  #ai回复核心，开不开都行
   model: gpt3.5            #因为本质上用的还是openai sdk，所以模型这里仍然需要填gpt3.5，但因为上面中转站的设置，已经是kimi了。如果需要更改人设，也是更改下方的gpt3.5，不要自己创建新的。
 ```
+## 对接豆包
+[注册](https://console.volcengine.com/ark) 并打开火山引擎控制台<br>这里以调用Doubao-lite-4K为例，当然，**你也可以选择其他模型，流程大体相似。**<br>
+### 1.打开模型广场/角色扮演，点击 查看详情
+![image.png](https://raw.githubusercontent.com/avilliai/imgBed/master/images/20240811183820.png)
+### 2.点击右侧 api调用
+![image.png](https://raw.githubusercontent.com/avilliai/imgBed/master/images/20240811184004.png)
+![image.png](https://raw.githubusercontent.com/avilliai/imgBed/master/images/20240811184028.png)
+### 3.点击创建推理接入点，随便填填，然后点击右侧 接入模型
+![image.png](https://raw.githubusercontent.com/avilliai/imgBed/master/images/20240811184122.png)
+### 4.复制接入点名称
+![image.png](https://raw.githubusercontent.com/avilliai/imgBed/master/images/20240811184551.png)
+填入api.yaml，此时应当是
+```yaml
+openaiSettings:                  
+  openai-keys:                   
+  - 你申请的apikey            #这个我们将在下一步获取
+  openai-model: ep-xxxxxxx                    #你刚刚复制的接入点名称
+  openai-transit: 'https://ark.cn-beijing.volces.com/api/v3/bots/' 
+```
+### 5.复制apikey
+![image.png](https://raw.githubusercontent.com/avilliai/imgBed/master/images/20240811184818.png)
+
+填入api.yaml，此时应当是
+```yaml
+openaiSettings:                  
+  openai-keys:                   
+  - yourapikeyHere                            #你刚刚复制的apikey
+  openai-model: ep-xxxxxxx                    #你刚刚复制的接入点名称
+  openai-transit: 'https://ark.cn-beijing.volces.com/api/v3' 
+```
+接着我们修改settings.yaml
+```yaml
+chatGLM:                   #对话模型通用设置  
+  aiReplyCore: False  #ai回复核心，开不开都行
+  model: gpt3.5            #因为本质上用的还是openai sdk，所以模型这里仍然需要填gpt3.5，但因为上面中转站的设置，已经是kimi了。如果需要更改人设，也是更改下方的gpt3.5，不要自己创建新的。
+```
+重启bot即可。
 # chatGLM模型设置
 查阅文档即可，不再赘述
