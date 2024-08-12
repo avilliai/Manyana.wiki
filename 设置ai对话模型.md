@@ -1,3 +1,4 @@
+
 开始之前，或许你需要读一读这个：[yaml文件填写规范](https://eridanus.netlify.app/2024/08/05/YAML%E6%96%87%E4%BB%B6%E5%A1%AB%E5%86%99%E8%A7%84%E8%8C%83/)
 # 需要反复强调的部分
 在填写配置项时，windows整合包用户打开launcher，在设置页面就能看到，不要自己去直接修改文件，在你不清楚格式要求的情况下，贸然修改本地文件容易出现格式错误，最终将导致bot无法运行。
@@ -22,6 +23,8 @@
 | gpt3.5                     | 官方gpt3.5，你也可以使用自己的中转，如对接kimi、豆包等大模型。                                                                                                                  | openaiSettings下属的openai-keys和openai-transit                                     | 你知道自己在干啥就行。用openai官方api需要配置proxy                                           |
 | Cozi                       | (注意，coze方案当前已被弃用)GPT4，基于[coze-discord](https://github.com/deanxv/coze-discord-proxy)，教程请查看[Here](https://github.com/avilliai/Manyana/issues/4)，最好配置代理 | cozi<br>proxy(建议)                                                               | 不推荐。很麻烦，并且相关支持将在未来的版本中移除。<br>需要discord小号，每个账号每天都有次数限制(gpt4 100次/天)，可配置多个小号 |
 
+==在使用本项目时，如果你有自己的代理，**不 要 开 全 局 代 理**，这将导致模型以及部分功能无法正常调用。你应当学会使用规则代理而不是只会用全局。==<br>
+如果你对此有疑问，请自行了解`代理的工作原理`。
 # 文心一言配置方式
 [参照](https://cloud.baidu.com/doc/WENXINWORKSHOP/s/Slkkydake#%E8%AF%A6%E6%83%85) 创建应用，并保存apikey和apiSecret，填入api.yaml中wenxinAI部分<br>
 (如果你没有实名认证，需要先实名一下)<br>
@@ -160,6 +163,24 @@ chatGLM:
 重启bot即可
 # 对接gpt中转(自定义模型)
 大多数模型都是支持使用openai的sdk的，我们可以轻松对接像kimi这些支持openaiSDK的模型。
+## 对接openai
+使用openai官方apikey，因其不支持中国大陆用户调用，必须配置proxy。<br>
+此时你的api.yaml相关部分应该是这样：
+```yaml
+openaiSettings:                  
+  openai-keys:                   
+  - 你申请的apikey                  #openai apikey
+  openai-model: gpt-3.5-turbo       #指定一个模型
+  openai-transit: ""                #openai官方api无需填写此项
+#.....其他部分省略
+proxy: http://127.0.0.1:你的代理运行端口  #必须配置。
+```
+settings.yaml相关部分应该是这样:
+```yaml
+chatGLM:                   #对话模型通用设置  
+  aiReplyCore: False  #ai回复核心，开不开都行
+  model: gpt3.5            #因为本质上用的还是openai sdk，所以模型这里仍然需要填gpt3.5，但因为上面中转站的设置，已经是kimi了。如果需要更改人设，也是更改下方的gpt3.5，不要自己创建新的。
+```
 ## 对接kimi
 我们以kimi为例<br>
 通过[阅读kimi官方文档]([基本信息 - Moonshot AI 开放平台](https://platform.moonshot.cn/docs/api/chat#%E5%8D%95%E8%BD%AE%E5%AF%B9%E8%AF%9D)),我们得到以下关键信息
@@ -172,7 +193,7 @@ openaiSettings:
   openai-keys:                   
   - 你申请的apikey                                #从kimi官网申请的api
   openai-model: moonshot-v1-8k                    #此时，我们使用kimi的模型
-  openai-transit: 'https://api.moonshot.cn/v1'    #中转站，即连接到kimi api，而非openai
+  openai-transit: https://api.moonshot.cn/v1    #中转站，即连接到kimi api，而非openai
 ```
 settings.yaml相关部分应该是这样:
 ```yaml
@@ -197,7 +218,7 @@ openaiSettings:
   openai-keys:                   
   - 你申请的apikey            #这个我们将在下一步获取
   openai-model: ep-xxxxxxx                    #你刚刚复制的接入点名称
-  openai-transit: 'https://ark.cn-beijing.volces.com/api/v3/bots/' 
+  openai-transit: https://ark.cn-beijing.volces.com/api/v3/bots/
 ```
 ### 5.复制apikey
 ![image.png](https://raw.githubusercontent.com/avilliai/imgBed/master/images/20240811184818.png)
@@ -208,7 +229,7 @@ openaiSettings:
   openai-keys:                   
   - yourapikeyHere                            #你刚刚复制的apikey
   openai-model: ep-xxxxxxx                    #你刚刚复制的接入点名称
-  openai-transit: 'https://ark.cn-beijing.volces.com/api/v3' 
+  openai-transit: https://ark.cn-beijing.volces.com/api/v3
 ```
 接着我们修改settings.yaml
 ```yaml
