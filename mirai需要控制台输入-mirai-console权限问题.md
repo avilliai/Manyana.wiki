@@ -14,4 +14,4 @@
 它的意思是给你自己的qq以mirai的控制台权限，此后，你可以在私聊或群聊内对bot使用mirai的权限指令。
 
 具体权限指令不要问我们，我们不知道你自己安装了什么插件，也不知道你想要授予谁什么权限，阅读你插件的文档以及向你的插件作者反馈是更加明智的做法。
-[mirai权限相关文档](https://docs.mirai.mamoe.net/ConsoleTerminal.html#%E5%9C%A8%E8%81%8A%E5%A4%A9%E6%A1%86%E4%B8%AD%E4%BD%BF%E7%94%A8%E5%91%BD%E4%BB%A4-%E6%9D%83%E9%99%90%E6%8E%88%E4%BA%88)
+[mirai权限相关文档](https://docs.mirai.mamoe.net/console/BuiltInCommands.html#target-%E5%92%8C-permission-%E7%A4%BA%E4%BE%8B)
